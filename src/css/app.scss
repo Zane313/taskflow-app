@@ -1,0 +1,31 @@
+body {
+  background: #f5f6fb;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1f2340;
+}
+
+.task-card {
+  border-radius: 12px;
+  transition: box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 6px 18px rgba(31, 35, 64, 0.08);
+  }
+}
+
+.status-todo  { border-left: 6px solid #f44336; }
+.status-doing { border-left: 6px solid #fbc02d; }
+.status-done  { border-left: 6px solid #4caf50; }
+
+.task-done .task-title {
+  text-decoration: line-through;
+  color: #9aa0b4;
+}
+
+.stat-card {
+  border-radius: 12px;
+}
