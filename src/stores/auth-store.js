@@ -12,8 +12,11 @@ const describeError = (error, fallback) => {
   if (!apiUrl || apiUrl.includes('xxxx')) {
     return 'ยังไม่ได้ตั้งค่า QCLI_API_URL ในไฟล์ .env (แก้แล้วต้องปิดและรัน quasar dev ใหม่)'
   }
+  if (error.code === 'ECONNABORTED') {
+    return 'เซิร์ฟเวอร์ตอบช้าเกินไป กรุณากดอีกครั้ง'
+  }
   if (!error.response) {
-    return `เชื่อมต่อ API ไม่ได้ ตรวจสอบ QCLI_API_URL: ${apiUrl}`
+    return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง'
   }
   const status = error.response.status
   if (status === 404) {
