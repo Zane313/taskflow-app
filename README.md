@@ -1,9 +1,7 @@
 # TaskFlow – Mini Task Manager (Lab 8)
 
-Mini Front-end Project ของรายวิชา 968-362 Front-end Development พัฒนาด้วย **Quasar Framework (Vue 3)**
-ใช้ **Vue Router + Route Guards**, **Pinia** (พร้อม persisted state), **Axios + Interceptor**
-และ **MockAPI.io** เป็น REST API บนอินเทอร์เน็ต แล้ว Deploy ขึ้น **Vercel**
-
+Mini Front-end Project ของรายวิชา 968-362 Front-end Development 
+บัญชีเดโม: demo_user / demo1234 มีงานตัวอย่างไว้แล้ว 3 งาน สีแดง เหลือง และเขียว
 ## ตรวจตามเงื่อนไข Lab 8
 
 | เงื่อนไข | ทำไว้ที่ |
