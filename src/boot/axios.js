@@ -3,7 +3,7 @@ import axios from 'axios'
 import { useAuthStore } from '@/stores/auth-store'
 
 const api = axios.create({
-  baseURL: import.meta.env.QCLI_API_URL || 'http://localhost:3000',
+  baseURL: process.env.QCLI_API_URL || 'http://localhost:3000',
   timeout: 10000
 })
 

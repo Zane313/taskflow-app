@@ -42,7 +42,7 @@ import { formatDate } from '@/utils/task-helpers'
 
 const authStore = useAuthStore()
 const taskStore = useTaskStore()
-const apiUrl = import.meta.env.QCLI_API_URL
+const apiUrl = process.env.QCLI_API_URL
 const mode = import.meta.env.MODE
 
 onMounted(async () => {

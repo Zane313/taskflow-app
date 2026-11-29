@@ -1,5 +1,20 @@
 import { defineConfig } from '#q-app/wrappers'
 import { fileURLToPath } from 'node:url'
+import { existsSync, readFileSync } from 'node:fs'
+
+const readDotEnv = () => {
+  const file = fileURLToPath(new URL('./.env', import.meta.url))
+  if (!existsSync(file)) return {}
+  return Object.fromEntries(
+    readFileSync(file, 'utf8')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#') && line.includes('='))
+      .map((line) => [line.slice(0, line.indexOf('=')).trim(), line.slice(line.indexOf('=') + 1).trim()])
+  )
+}
+
+const dotEnv = readDotEnv()
 
 export default defineConfig(() => {
   return {
@@ -15,6 +30,10 @@ export default defineConfig(() => {
         node: 'node20'
       },
       vueRouterMode: 'history',
+      env: {
+        QCLI_API_URL: process.env.QCLI_API_URL || dotEnv.QCLI_API_URL || '',
+        QCLI_APP_TITLE: process.env.QCLI_APP_TITLE || dotEnv.QCLI_APP_TITLE || 'TaskFlow'
+      },
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url))
       }

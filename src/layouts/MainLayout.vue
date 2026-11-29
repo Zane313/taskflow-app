@@ -52,7 +52,7 @@ const authStore = useAuthStore()
 const taskStore = useTaskStore()
 
 const drawer = ref(false)
-const appTitle = import.meta.env.QCLI_APP_TITLE || 'TaskFlow'
+const appTitle = process.env.QCLI_APP_TITLE || 'TaskFlow'
 const mode = import.meta.env.MODE
 
 const links = [

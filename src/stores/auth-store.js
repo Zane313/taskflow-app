@@ -8,7 +8,7 @@ import {
 } from '@/services/auth.service'
 
 const describeError = (error, fallback) => {
-  const apiUrl = import.meta.env.QCLI_API_URL
+  const apiUrl = process.env.QCLI_API_URL
   if (!apiUrl || apiUrl.includes('xxxx')) {
     return 'ยังไม่ได้ตั้งค่า QCLI_API_URL ในไฟล์ .env (แก้แล้วต้องปิดและรัน quasar dev ใหม่)'
   }

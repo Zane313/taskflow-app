@@ -54,7 +54,7 @@ const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
 
-const appTitle = import.meta.env.QCLI_APP_TITLE || 'TaskFlow'
+const appTitle = process.env.QCLI_APP_TITLE || 'TaskFlow'
 const username = ref(route.query.username || '')
 const password = ref('')
 const showPassword = ref(false)

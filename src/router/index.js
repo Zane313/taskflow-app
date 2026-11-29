@@ -40,7 +40,7 @@ export default defineRouter(function () {
   })
 
   Router.afterEach((to) => {
-    const appTitle = import.meta.env.QCLI_APP_TITLE || 'TaskFlow'
+    const appTitle = process.env.QCLI_APP_TITLE || 'TaskFlow'
     document.title = to.meta.title ? `${to.meta.title} | ${appTitle}` : appTitle
   })
 
